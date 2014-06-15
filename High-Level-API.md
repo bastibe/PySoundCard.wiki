@@ -52,6 +52,16 @@ As there is only one stream instance, it's easy to stop playback:
 pa.stop()
 ```
 
+It also means that if we start a new playback, the old one is automatically stopped:
+
+```python
+pa.play(my_long_array)
+# wait some time
+pa.play(another_array)  # playback of my_long_array is stopped here
+# wait some time
+pa.stop()
+```
+
 Playback can also be started in a non-blocking manner and after some time it can be made blocking:
 
 ```python
