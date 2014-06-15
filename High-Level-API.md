@@ -70,3 +70,24 @@ pa.play(my_quite_long_array)
 # once we're done, we can wait for playback to finish:
 pa.wait()  # this blocks until playback is finished
 ```
+
+There is a single state object which handles all settings.
+It can be used to query the current settings and to change settings.
+In the beginning it holds the PortAudio defaults.
+
+Possible names: `settings`, `config`, `options`, `preferences`, ...?
+
+```python
+pa.config.input_device
+# returns informations about input device, or device ID
+pa.config.input_device = 5
+# a device substring (case in-sensitive) can be used
+pa.config.input_device = "microphone"
+pa.config.input_latency = 0.007
+```
+
+We need separate settings for input and output, but perhaps we can also provide combined attributes:
+
+```python
+pa.config.device = 6  # set both input_device and output_device to 6
+```
