@@ -91,3 +91,9 @@ We need separate settings for input and output, but perhaps we can also provide 
 ```python
 pa.config.device = 6  # set both input_device and output_device to 6
 ```
+
+### A Class that Does Everything
+
+This API allows multiple streams, but it is also a little more complicated.
+
+Possible names for the class: `SoundCard`, `AudioIO`, `SoundIO`, `IO`, ...
