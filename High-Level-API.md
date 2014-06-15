@@ -18,3 +18,23 @@ In such a context it would be helpful to have a few simplified high-level comman
 * change settings for future calls
 * en-queue an array for future playback
 * play a sound while another is already playing
+
+## Possible APIs
+
+There are of course many ways to do this, we should try to find a good trade-off between simplicity (easy to understand, little amount of typing) and flexibility.
+
+This is assumed in the following examples:
+
+```python
+import pysoundcard as pa
+```
+
+### A Single Stream, Global State
+
+This is probably the easiest to use, but also has the most limitations.
+
+```python
+pa.play(myarray)
+myrec = pa.rec(4.5)  # record 4.5 seconds of audio
+myrec2 = pa.playrec(myarray)
+```
