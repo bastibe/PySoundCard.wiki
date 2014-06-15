@@ -28,6 +28,8 @@ We need separate settings for input and output, but perhaps we can also provide 
 
 Devices can be selected with their device ID, but also by a (case-insensitive) device substring.
 
+Channel masks should be supported to select a subset of hardware channels for playback/recording
+
 ## Possible APIs
 
 There are of course many ways to do this, we should try to find a good trade-off between simplicity (easy to understand, little amount of typing) and flexibility.
