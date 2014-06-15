@@ -97,3 +97,12 @@ pa.config.device = 6  # set both input_device and output_device to 6
 This API allows multiple streams, but it is also a little more complicated.
 
 Possible names for the class: `SoundCard`, `AudioIO`, `SoundIO`, `IO`, ...
+
+```python
+sc = pa.SoundCard()
+sc.play(myarray)
+sc2 = pa.SoundCard(input_device=..., samplerate=...)
+sc2.play(another_array)
+sc.stop()
+sc2.wait()
+```
