@@ -18,6 +18,7 @@ In such a context it would be helpful to have a few simplified high-level comman
 * change settings for future calls
 * en-queue an array for future playback
 * play a sound while another is already playing
+* recording with user-specified real-time analysis of the input signal (e.g. silence detection, segmentation, loudness estimation, FFT, ...)
 
 ## General API Properties
 
