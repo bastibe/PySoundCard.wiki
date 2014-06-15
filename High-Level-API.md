@@ -106,3 +106,10 @@ sc2.play(another_array)
 sc.stop()
 sc2.wait()
 ```
+
+Settings can be specified in the constructor or as object properties:
+
+```python
+sc = pa.SoundCard(output_device=...)
+sc.input_latency = 0.007
+```
