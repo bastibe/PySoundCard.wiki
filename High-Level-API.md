@@ -128,3 +128,18 @@ conf.device = "hdmi"
 
 pa.play(myarray, conf)
 ```
+
+### A Submodule or a Module-level Object
+
+From a user's perspective it looks more or less the same if it's a submodule or an object.
+
+Only one stream.
+
+Possible names: `player`, `recorder`, `soundcard`, ...
+
+This as similar behavior to "A Single Stream, Global State", but it is more complicated to type.
+
+```python
+pa.soundcard.play(myarray)
+pa.soundcard.config.output_latency = 0.007
+```
