@@ -19,6 +19,11 @@ In such a context it would be helpful to have a few simplified high-level comman
 * en-queue an array for future playback
 * play a sound while another is already playing
 
+## General API Properties
+
+All calls should be non-blocking by default, i.e. playback/recording should happen in the background.
+If desired, calls can be made blocking with an argument, e.g. `blocking=True`.
+
 ## Possible APIs
 
 There are of course many ways to do this, we should try to find a good trade-off between simplicity (easy to understand, little amount of typing) and flexibility.
@@ -37,4 +42,21 @@ This is probably the easiest to use, but also has the most limitations.
 pa.play(myarray)
 myrec = pa.rec(4.5)  # record 4.5 seconds of audio
 myrec2 = pa.playrec(myarray)
+
+pa.play(myarray, blocking=True)
+```
+
+As there is only one stream instance, it's easy to stop playback:
+
+```python
+pa.stop()
+```
+
+Playback can also be started in a non-blocking manner and after some time it can be made blocking:
+
+```python
+pa.play(my_quite_long_array)
+# here we can do something else
+# once we're done, we can wait for playback to finish:
+pa.wait()  # this blocks until playback is finished
 ```
