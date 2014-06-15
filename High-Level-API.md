@@ -117,3 +117,14 @@ Settings can be specified in the constructor or as object properties:
 sc = pa.SoundCard(output_device=...)
 sc.input_latency = 0.007
 ```
+
+### Free Functions and a Settings Class
+
+Probably not a good idea ...
+
+```python
+conf = pa.Settings()
+conf.device = "hdmi"
+
+pa.play(myarray, conf)
+```
