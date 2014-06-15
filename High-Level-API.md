@@ -24,6 +24,10 @@ In such a context it would be helpful to have a few simplified high-level comman
 All calls should be non-blocking by default, i.e. playback/recording should happen in the background.
 If desired, calls can be made blocking with an argument, e.g. `blocking=True`.
 
+We need separate settings for input and output, but perhaps we can also provide combined attributes.
+
+Devices can be selected with their device ID, but also by a (case-insensitive) device substring.
+
 ## Possible APIs
 
 There are of course many ways to do this, we should try to find a good trade-off between simplicity (easy to understand, little amount of typing) and flexibility.
@@ -86,7 +90,7 @@ pa.config.input_device = "microphone"
 pa.config.input_latency = 0.007
 ```
 
-We need separate settings for input and output, but perhaps we can also provide combined attributes:
+Combined settings.
 
 ```python
 pa.config.device = 6  # set both input_device and output_device to 6
