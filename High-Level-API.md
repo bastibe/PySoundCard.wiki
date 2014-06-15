@@ -99,6 +99,12 @@ Combined settings.
 pa.config.device = 6  # set both input_device and output_device to 6
 ```
 
+Channel masks (available for input and output!):
+
+```python
+pa.play(myarray, channelmask=[5, 27, 56])
+```
+
 ### A Class that Does Everything
 
 This API allows multiple streams, but it is also a little more complicated.
