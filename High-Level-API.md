@@ -186,3 +186,31 @@ output = pa.soundcard.InternalLoudspeaker
 input = pa.soundcard.InternalMicrophone
 output.play_blocks(input.record_blocks(4.5, 1024))
 ```
+
+### Continuous playback/recording
+
+All the API propositions have in common that each call opens and closes a Stream. Thus, continuous playback and recording is impossible. However, this could be circumvented in several ways:
+
+- Provide a callback to `playrec`:
+  ```python
+  def callback(input, output):
+      output[:] = input[:]*0.5
+  recording = obj.playrec(cool_song, callback=callback)
+  ```
+- Have block/generator-based `play` and `record` functions
+  ```python
+  def filter(input):
+      return input[:]*0.5
+  player.play_blocks(recorder.record_blocks(4.5, effect=filter))
+  ## or ##
+  player.play_blocks(recorder.record_blocks(4.5), effect=filter)
+  ```
+  Indeed, this syntax might be a bit too complicated
+  ```python
+  with input, output in zip(recorder.record_blocks(4.5), player_blocks(4.5)):
+      output[:] = input[:]*0.5
+  ## or ##
+  with data in pa.playrec_blocks(4.5):
+      data[:] = data[:]*0.5
+  ```
+  This has the disadvantage of introducing an additional block length of necessary delay though.
