@@ -152,3 +152,37 @@ This as similar behavior to "A Single Stream, Global State", but it is more comp
 pa.soundcard.play(myarray)
 pa.soundcard.config.output_latency = 0.007
 ```
+
+### A virtual sound card object
+
+This would be a different abstraction than portaudio is providing. We would essentially create one pre-defined object per portaudio device, with appropriate play/record functions. This would require some string magic to to convert device names to valid variable names.
+
+```python
+dir(pa.soundcard)
+=> ['Internal_Microphone',
+    'Internal_Loudspeaker',
+    'UA25_Ex']
+recording = pa.soundcard.Internal_Microphone.record(4.5)
+pa.soundcard.Internal_Loudspeaker.play(recording)
+recording = pa.soundcard.UA_25EX.playrec(cool_song)
+```
+
+Alternatively, this could all be saved in dictionaries:
+
+```python
+pa.soundcards.keys()
+=> dict_keys(['Internal Microphone', 'Internal Loudspeaker', 'UA-25 Ex'])
+recording = pa.soundcards['Internal Microphone'].record(4.5)
+pa.soundcards['Internal Loudspeaker'].play(recording)
+recording = pa.soundcards['UA-25 EX'].playrec(cool_song)
+```
+
+There are probably some more complications once you take APIs into account. It might be easier to run with the default API instead of providing separate `soundcard` instances per API.
+
+This does not allow playreccing across devices. However, cross-device `Streams` are known to have timing issues anyway, so this might be a fitting abstraction. Also, it could still allow something like:
+
+```python
+output = pa.soundcard.InternalLoudspeaker
+input = pa.soundcard.InternalMicrophone
+output.play_blocks(input.record_blocks(4.5, 1024))
+```
