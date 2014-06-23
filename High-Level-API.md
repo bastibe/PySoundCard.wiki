@@ -187,6 +187,10 @@ input = pa.soundcard.InternalMicrophone
 output.play_blocks(input.record_blocks(4.5, 1024))
 ```
 
+Open questions:
+
+How would the default device be selected?
+
 ### Continuous playback/recording
 
 All the API propositions have in common that each call opens and closes a Stream. Thus, continuous playback and recording is impossible. However, this could be circumvented in several ways:
