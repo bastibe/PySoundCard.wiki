@@ -99,6 +99,12 @@ Combined settings.
 pa.config.device = 6  # set both input_device and output_device to 6
 ```
 
+A problem with settings:
+
+What happens to the rest of the settings if the device is changed?
+Do they stay the same (possibly not being allowed values for the new device)?
+Are they reset to the default values of the device?
+
 Channel masks (available for input and output!):
 
 ```python
