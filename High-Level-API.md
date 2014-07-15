@@ -81,8 +81,9 @@ pa.wait()  # this blocks until playback is finished
 There is a single state object which handles all settings.
 It can be used to query the current settings and to change settings.
 In the beginning it holds the PortAudio defaults.
+Alternatively all values could be `None` in the beginning.
 
-Possible names: `settings`, `config`, `options`, `preferences`, ...?
+Possible names: `settings`, `config`, `options`, `preferences`, `init`, ...?
 
 ```python
 pa.config.input_device
