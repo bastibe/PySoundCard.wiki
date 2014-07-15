@@ -94,10 +94,16 @@ pa.config.input_device = "microphone"
 pa.config.input_latency = 0.007
 ```
 
-Combined settings.
+Combined settings:
 
 ```python
 pa.config.device = 6  # set both input_device and output_device to 6
+```
+
+Probably there should be a way to reset to the initial values:
+
+```python
+pa.config.reset()
 ```
 
 A problem with settings:
@@ -105,6 +111,9 @@ A problem with settings:
 What happens to the rest of the settings if the device is changed?
 Do they stay the same (possibly not being allowed values for the new device)?
 Are they reset to the default values of the device?
+
+Probably it's best to have `None` as default value for all settings and all settings can be assigned independently (in any order).
+When calling a function which uses the settings (e.g. `pa.play()`) and the values are not meaningful, an exception should be raised.
 
 Channel masks (available for input and output!):
 
