@@ -111,6 +111,12 @@ Channel masks (available for input and output!):
 pa.play(myarray, channelmask=[5, 27, 56])
 ```
 
+A separate argument is probably not necessary, `channels` can either be a number (the number of channels) or an iterable (a channel mask):
+
+```python
+pa.play(myarray, channels=[5, 27, 56])
+```
+
 ### A Class that Does Everything
 
 This API allows multiple streams, but it is also a little more complicated.
