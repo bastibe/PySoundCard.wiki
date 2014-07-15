@@ -191,13 +191,16 @@ recording = pa.soundcards['UA-25 EX'].playrec(cool_song)
 
 There are probably some more complications once you take APIs into account. It might be easier to run with the default API instead of providing separate `soundcard` instances per API.
 
-This does not allow playreccing across devices. However, cross-device `Streams` are known to have timing issues anyway, so this might be a fitting abstraction. Also, it could still allow something like:
+This does not allow playreccing across devices. However, cross-device `Streams` are known to have timing issues anyway, so this might be a fitting abstraction (but PortAudio sometimes provides separate "devices" for input and output of one physical sound card). Also, it could still allow something like:
 
 ```python
 output = pa.soundcard.InternalLoudspeaker
 input = pa.soundcard.InternalMicrophone
 output.play_blocks(input.record_blocks(4.5, 1024))
 ```
+
+However, it is unclear if playback and recording are guaranteed to be operating on the same block.
+It could happen that playback happens one block later than recording.
 
 Open questions:
 
