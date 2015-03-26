@@ -18,6 +18,9 @@ In such a context it would be helpful to have a few simplified high-level comman
 * change settings for future calls
 * en-queue an array for future playback
 * play a sound while another is already playing
+* loop whole / part of a sound
+* play at controllable speed (for scrubbing)
+* envelopes, other effects
 * recording with user-specified real-time analysis of the input signal (e.g. silence detection, segmentation, loudness estimation, FFT, ...)
 
 ## General API Properties
@@ -248,3 +251,36 @@ All the API propositions have in common that each call opens and closes a Stream
   ```
 
   This has the disadvantage of introducing an additional block length of necessary delay though.
+
+### Graph Based API (like webaudio)
+
+Developers can connect different building blocks, such as sources, outputs and effects.
+
+This proposal would use one of the other APIs for audio inputs and outputs and is mostly about the graph -
+
+
+```python
+# This is a port of the example at  http://creativejs.com/resources/web-audio-api-getting-started/
+
+import pa
+import pa.audionodes as audionodes
+
+# These next two lines would probably be more like one of the other APIs
+source=audionodes.source("test.wav")
+output=pa.SoundCard()
+
+volumeNode = audionodes.Gain(gain=0.1)
+
+# Create a lowpass filter to quieten sounds over 220hz
+filterNode = audionodes.filters.LowPass(frequency=220)
+ 
+
+# Join everything together
+# source->volumeNode->filterNode->output
+
+source.connect(volumeNode)
+volumeNode.connect(filterNode)
+filterNode.connect(output)
+```
+
+In this system one of the other APIs would be used as a base, for streams, inputs and outputs - where appropriate these could be used as nodes in the graph.
