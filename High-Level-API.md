@@ -303,6 +303,8 @@ Functionality would include start + end points:
 
 Only audio between the start and end points would be played (they would default to the start / end of the whole wave).
 
+(This part could be a something like a "Selection") ?
+
 ```
 clip.start = 12.0 # set start to 12 seconds
 clip.end = 14.0   # set end to 14 seconds
@@ -310,9 +312,27 @@ clip.end = 14.0   # set end to 14 seconds
 
 Looping:  
 
-```clip.loop = True``` if set playback will loop at the end.
+```clip.loop = True``` if set playback will loop from the start marker to the end marker.
 
 Envelopes:
 
-Being able to set an envelope is also a basic operation in these kinds of audio editors - this might work from a callback or by being passed a set of tuples: (time, value).
+Lots of sequencing audio editors allow you to edit the envelope of a Wave, should this be part of an AudioClip, or can you just add any amount of effects to it ?
 
+Envelopers could contain tuples of (time, amplitude), you could also pass in a function that would recieve (time) and return a float, in this way you could make simple effects, something like this:
+
+```
+audioclip.envelope = Envelope(math.sin)
+```
+
+Or it might work like this:
+```
+source.connect(Enveloper(math.sin))
+```
+
+### Sequencer API
+
+A Higher level API to build sequencer type apps, from module players/trackers and 'Lego Brick' style sequencers.
+
+This could include a Piano Roll, containing named channels - which can have Audio Clips (the 'Lego Bricks') placed at particular times.
+
+If this was built to enable module players then the concept of patterns could need to be added (basically a list of Piano Rolls to play.
