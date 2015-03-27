@@ -288,6 +288,8 @@ In this system one of the other APIs would be used as a base, for streams, input
 
 ### Audio Clips:  Looping / Repetition on waves
 
+[Note - this section might be part of the Sequencer API suggestion]
+
 Analogous to a Wave as inserted in a channel one of the sequence based audio editors.
 
 ```
@@ -318,7 +320,7 @@ Envelopes:
 
 Lots of sequencing audio editors allow you to edit the envelope of a Wave, should this be part of an AudioClip, or can you just add any amount of effects to it ?
 
-Envelopers could contain tuples of (time, amplitude), you could also pass in a function that would recieve (time) and return a float, in this way you could make simple effects, something like this:
+Envelopes could contain tuples of (time, amplitude), you could also pass in a function that would recieve (time) and return a float, in this way you could make simple effects, something like this:
 
 ```
 audioclip.envelope = Envelope(math.sin)
@@ -326,7 +328,7 @@ audioclip.envelope = Envelope(math.sin)
 
 Or it might work like this:
 ```
-source.connect(Enveloper(math.sin))
+source.connect(Envelope(math.sin))
 ```
 
 ### Sequencer API
@@ -336,3 +338,10 @@ A Higher level API to build sequencer type apps, from module players/trackers an
 This could include a Piano Roll, containing named channels - which can have Audio Clips (the 'Lego Bricks') placed at particular times.
 
 If this was built to enable module players then the concept of patterns could need to be added (basically a list of Piano Rolls to play.
+
+
+### Integration with Aubio for Audio Analysis
+
+Elsewhere the idea of having FFT available in pyaudio was mentioned, integration with Aubio could allow other things like "on_set"  detection and many other things.
+
+This might enable higher level APIs such [processing music library - sorry, will fill this in tomorrow - @stuaxo ]
