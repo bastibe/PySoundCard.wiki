@@ -290,15 +290,18 @@ In this system one of the other APIs would be used as a base, for streams, input
 
 Analogous to a Wave as inserted in a channel one of the sequence based audio editors.
 
-```clip=audioclip('blah.wav')
-
-Functionality would include start + end points.
 ```
-     s     e
-[    |||||||    ]
+clip=audioclip('blah.wav')
 ```
 
-- It only plays the audio between these offsets, these would default to the whole wave.
+Functionality would include start + end points:
+
+```
+         s     e
+    [    |||||||    ]
+```
+
+Only audio between the start and end points would be played (they would default to the start / end of the whole wave).
 
 ```
 clip.start = 12.0 # set start to 12 seconds
@@ -312,3 +315,4 @@ Looping:
 Envelopes:
 
 Being able to set an envelope is also a basic operation in these kinds of audio editors - this might work from a callback or by being passed a set of tuples: (time, value).
+
