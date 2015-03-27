@@ -284,3 +284,31 @@ filterNode.connect(output)
 ```
 
 In this system one of the other APIs would be used as a base, for streams, inputs and outputs - where appropriate these could be used as nodes in the graph.
+
+
+### Audio Clips:  Looping / Repetition on waves
+
+Analogous to a Wave as inserted in a channel one of the sequence based audio editors.
+
+```clip=audioclip('blah.wav')
+
+Functionality would include start + end points.
+```
+     s     e
+[    |||||||    ]
+```
+
+- It only plays the audio between these offsets, these would default to the whole wave.
+
+```
+clip.start = 12.0 # set start to 12 seconds
+clip.end = 14.0   # set end to 14 seconds
+```
+
+Looping:  
+
+```clip.loop = True``` if set playback will loop at the end.
+
+Envelopes:
+
+Being able to set an envelope is also a basic operation in these kinds of audio editors - this might work from a callback or by being passed a set of tuples: (time, value).
