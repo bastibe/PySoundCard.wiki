@@ -344,4 +344,6 @@ If this was built to enable module players then the concept of patterns could ne
 
 Elsewhere the idea of having FFT available in pyaudio was mentioned, integration with Aubio could allow other things like "on_set"  detection and many other things.
 
-This might enable higher level APIs such [processing music library - sorry, will fill this in tomorrow - @stuaxo ]
+It looks like Aubio exposes it's interfaces as numpy arrays so further integration should be possible.
+
+This might enable higher level APIs along the lines of [Minim](http://code.compartmental.net/tools/minim/) (for Processing) which provides things like Beat Detection.
