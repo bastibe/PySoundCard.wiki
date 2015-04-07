@@ -286,14 +286,19 @@ filterNode.connect(output)
 In this system one of the other APIs would be used as a base, for streams, inputs and outputs - where appropriate these could be used as nodes in the graph.
 
 
-### Audio Clips:  Looping / Repetition on waves
+### Audio Clips:  (playback with looping)
 
 [Note - this section might be part of the Sequencer API suggestion]
 
 Analogous to a Wave as inserted in a channel one of the sequence based audio editors.
 
 ```
-clip=audioclip('blah.wav')
+# Create audio clip from a wave
+clip1=AudioClip('blah.wav')
+
+# Create audio clip from 5 seconds of an input stream
+s = Stream()
+clip2 = AudioClip(s, length=5., loop=True)
 ```
 
 Functionality would include start + end points:
@@ -308,25 +313,35 @@ Only audio between the start and end points would be played (they would default 
 (This part could be a something like a "Selection") ?
 
 ```
-clip.start = 12.0 # set start to 12 seconds
-clip.end = 14.0   # set end to 14 seconds
+clip1.start = 12.0 # set start to 12 seconds
+clip1.end = 14.0   # set end to 14 seconds
 ```
 
 Looping:  
 
-```clip.loop = True``` if set playback will loop from the start marker to the end marker.
+```clip1.loop = True``` if set playback will loop from the start marker to the end marker.
 
 Envelopes:
 
 Lots of sequencing audio editors allow you to edit the envelope of a Wave, should this be part of an AudioClip, or can you just add any amount of effects to it ?
 
-Envelopes could contain tuples of (time, amplitude), you could also pass in a function that would recieve (time) and return a float, in this way you could make simple effects, something like this:
+Envelopes could contain tuples of (time, amplitude), you could also pass in a function that would receive (time) and return a float, in this way you could make simple effects, something like this:
 
 ```
-audioclip.envelope = Envelope(math.sin)
+
+# Create a sawtooth envelope
+#     /\
+#   /    \
+# /        \
+sawtooth = Envelope([0., 0.], [.5, 1.], [1., 0.])
+clip1.envelope = sawtooth
+
+# Using a function to set the envelope
+sinewave = Envelope(math.sin)
+clip2.envelope = sinewave
 ```
 
-Or it might work like this:
+If the graph API is adopted, then Envelope would be another kind of node:
 ```
 source.connect(Envelope(math.sin))
 ```
