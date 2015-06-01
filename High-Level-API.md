@@ -2,6 +2,8 @@ Status: open for discussion
 
 This page was created because the discussion in [issue #19](https://github.com/bastibe/PySoundCard/issues/19#issuecomment-45372042) got too long.
 
+Related issues: [#19](../../issues/19), [#54](../../issues/54)
+
 PySoundCard is a wrapper for PortAudio and its API is more or less closely modeled after the PortAudio API.
 This is really useful for implementing applications which need some kind of audio input/output.
 
