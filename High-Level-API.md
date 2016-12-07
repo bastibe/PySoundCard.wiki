@@ -24,6 +24,7 @@ In such a context it would be helpful to have a few simplified high-level comman
 * play at controllable speed (for scrubbing)
 * envelopes, other effects
 * recording with user-specified real-time analysis of the input signal (e.g. silence detection, segmentation, loudness estimation, FFT, ...)
+* use an array to fill the available space in a buffer and return a view of the remainder of the array
 
 ## General API Properties
 
