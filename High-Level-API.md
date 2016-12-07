@@ -217,6 +217,18 @@ output.play_blocks(input.record_blocks(4.5, 1024))
 However, it is unclear if playback and recording are guaranteed to be operating on the same block.
 It could happen that playback happens one block later than recording.
 
+Another possibility would be to use a function that takes a soundcard name as a string, as well as other optional arguments such as API and sampling rate, and returns a soundcard object.  Multiple calls to the function with the same name (or perhaps same and same API) will return the same object.  This would work similar to the Python [`logging.getLogger`](https://docs.python.org/3/library/logging.html#logging.getLogger) function.
+
+```python
+>> recorder1 = pa.getRecordingDevice('Internal Microphone', api='ASIO', fs=44100)
+>> recorder2 = pa.getRecordingDevice('Internal Microphone', api='ASIO', fs=44000)
+>> print(recorder1 is recorder2)
+True
+>> recording = recorder1.record(4.5)
+```
+
+With this approach it could be possible to provide a list or tuple of device names to allow playreccing across devices.  However, having a single class that handles both real and combined devices would probably get too complicated, so the function could return an instance of a different class in this case.
+
 Open questions:
 
 How would the default device be selected?
